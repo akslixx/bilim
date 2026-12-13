@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7567df">
+<title>BILIM — учись в своём темпе</title>
+
+<style>
+:root {
+  --bg:#f7f7ff;
+  --surface:#fff;
+  --surface2:#f0efff;
+  --text:#242342;
+  --muted:#777795;
+  --primary:#7567df;
+  --primary2:#9b8ff3;
+  --blue:#6bb8ef;
+  --line:#e8e7f5;
+  --shadow:0 16px 45px rgba(74,64,145,.10);
+}
+
+[data-theme="dark"] {
+  --bg:#17172a;
+  --surface:#22223a;
+  --surface2:#2d2b4b;
+  --text:#f4f2ff;
+  --muted:#b8b5d0;
+  --primary:#a69aff;
+  --primary2:#7868d8;
+  --blue:#69b9ee;
+  --line:#393754;
+  --shadow:0 16px 45px rgba(0,0,0,.25);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  transition:.25s;
+}
+
+button,input { font:inherit; }
+button { cursor:pointer; border:0; }
+
+.topbar {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  font-size:25px;
+}
+
+.brand-mark {
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#8c7bf0,#68b9ed);
+  display:grid;
+  place-items:center;
+  color:white;
+}
+
+.top-actions {
+  display:flex;
+  gap:10px;
+}
+
+.icon-btn,.login-btn,.primary-btn,.soft-btn {
+  border-radius:14px;
+  padding:12px 17px;
+  font-weight:bold;
+}
+
+.icon-btn,.login-btn,.soft-btn {
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.primary-btn {
+  background:linear-gradient(110deg,var(--primary),var(--primary2));
+  color:white;
+  box-shadow:0 8px 18px #7567df35;
+}
+
+.hero {
+  max-width:1240px;
+  margin:36px auto 26px;
+  padding:0 24px;
+}
+
+.hero-card {
+  position:relative;
+  overflow:hidden;
+  min-height:370px;
+  border-radius:32px;
+  background:linear-gradient(115deg,#6355c9,#8074df 52%,#7abce9);
+  color:white;
+  padding:55px;
+  display:flex;
+  align-items:center;
+  box-shadow:0 22px 55px #6e60d744;
+}
+
+.hero-copy {
+  position:relative;
+  z-index:2;
+  max-width:590px;
+}
+
+.eyebrow {
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.06;
+  margin:15px 0;
+}
+
+.hero p {
+  font-size:17px;
+  line-height:1.7;
+  max-width:510px;
+  color:#f1efff;
+}
+
+.hero .primary-btn {
+  background:white;
+  color:#6658ca;
+  margin-top:12px;
+  padding:14px 22px;
+}
+
+.hero-art {
+  position:absolute;
+  right:5%;
+  bottom:-50px;
+  width:min(36%,370px);
+  height:390px;
+  object-fit:cover;
+  border-radius:46% 46% 20px 20px;
+  border:7px solid #ffffff40;
+}
+
+.main {
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 24px 60px;
+}
+
+.section-head {
+  margin:34px 0 18px;
+}
+
+.section-head h2 {
+  margin:0;
+  font-size:26px;
+}
+
+.section-head p {
+  color:var(--muted);
+}
+
+.subject-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.subject {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+  text-align:left;
+  color:var(--text);
+  box-shadow:var(--shadow);
+  transition:.2s;
+  min-height:155px;
+}
+
+.subject:hover {
+  transform:translateY(-4px);
+  border-color:var(--primary2);
+}
+
+.subject .emoji {
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  margin-bottom:14px;
+  background:var(--surface2);
+}
+
+.subject b { display:block; font-size:17px; }
+
+.subject small {
+  display:block;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.content-layout {
+  display:grid;
+  grid-template-columns:1.5fr .9fr;
+  gap:18px;
+  margin-top:34px;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+
+.panel h2,.panel h3 { margin-top:0; }
+
+.lesson-list {
+  display:grid;
+  gap:10px;
+}
+
+.lesson-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px;
+  border-radius:16px;
+  background:var(--surface2);
+}
+
+.lesson-icon {
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+.lesson-row div:nth-child(2) { flex:1; }
+.lesson-row small { color:var(--muted); }
+
+.lesson-row button {
+  background:var(--surface);
+  color:var(--primary);
+  border-radius:11px;
+  padding:9px 12px;
+  font-weight:bold;
+}
+
+.progress-track {
+  height:10px;
+  border-radius:20px;
+  background:var(--surface2);
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--primary),var(--blue));
+}
+
+.statline {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.tip {
+  margin-top:18px;
+  padding:16px;
+  border-radius:18px;
+  background:var(--surface2);
+  line-height:1.55;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.back {
+  background:var(--surface2);
+  color:var(--primary);
+  padding:10px 14px;
+  border-radius:12px;
+  font-weight:bold;
+  margin:24px 0 16px;
+}
+
+.page-title {
+  font-size:30px;
+  margin:8px 0;
+}
+
+.page-sub { color:var(--muted); }
+
+.topic-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.topic {
+  padding:18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+
+.topic h2,.topic h3 { margin-top:0; }
+
+.topic p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.topic button {
+  background:var(--surface2);
+  color:var(--primary);
+  padding:10px 14px;
+  border-radius:11px;
+  font-weight:bold;
+}
+
+.lesson-body {
+  background:var(--surface);
+  padding:25px;
+  border-radius:22px;
+  border:1px solid var(--line);
+  line-height:1.75;
+  max-width:850px;
+}
+
+.lesson-body h2 { line-height:1.2; }
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px 16px;
+  border-radius:14px;
+  background:var(--surface2);
+  color:var(--text);
+  margin:9px 0;
+  border:2px solid transparent;
+}
+
+.quiz-option:hover { border-color:var(--primary); }
+
+.quiz-option.correct {
+  border-color:#49b98e;
+  background:#e3f8f0;
+  color:#205c49;
+}
+
+.quiz-option.wrong {
+  border-color:#e58a9d;
+  background:#fff0f3;
+  color:#8d3349;
+}
+
+.notice {
+  padding:14px 16px;
+  border-radius:14px;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.55;
+  margin-top:16px;
+}
+
+.modal-bg {
+  position:fixed;
+  inset:0;
+  background:#17152b88;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:30;
+}
+
+.modal-bg.show { display:flex; }
+
+.modal {
+  width:min(440px,100%);
+  background:var(--surface);
+  border-radius:25px;
+  padding:28px;
+  box-shadow:0 25px 80px #0004;
+}
+
+.modal h2 { margin-top:0; }
+
+.modal p {
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.modal input {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:13px;
+  margin:8px 0 12px;
+}
+
+.modal .primary-btn,.google-btn {
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+}
+
+.google-btn {
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:13px;
+  font-weight:bold;
+}
+
+.close {
+  float:right;
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:10px;
+  padding:6px 10px;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  padding:26px;
+}
+
+@media(max-width:850px) {
+  .subject-grid { grid-template-columns:repeat(2,1fr); }
+  .content-layout { grid-template-columns:1fr; }
+}
+
+@media(max-width:560px) {
+  .topbar { height:66px; padding:0 14px; }
+  .brand { font-size:21px; }
+  .hero { margin-top:18px; padding:0 14px; }
+  .hero-card { min-height:430px; padding:28px 22px; }
+  .hero-copy { max-width:100%; }
+  .hero p { font-size:15px; }
+  .hero-art {
+    width:145px;
+    height:175px;
+    right:15px;
+    bottom:-18px;
+    opacity:.55;
+  }
+  .main { padding:0 14px 40px; }
+  .subject-grid { gap:10px; }
+  .subject { padding:15px; min-height:140px; }
+  .topic-grid { grid-template-columns:1fr; }
+  .panel { padding:18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✦</span> BILIM
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">☾</button>
+    <button class="login-btn" id="openLogin">Войти</button>
+  </div>
+</header>
+
+<!-- Единственный main во всём документе -->
+<main id="mainContent">
+
+<!-- ГЛАВНАЯ -->
+<div id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <div class="eyebrow">ТВОЁ ПРОСТРАНСТВО ДЛЯ ЗНАНИЙ</div>
+        <h1>Учись легко.<br>Добивайся большего.</h1>
+        <p>Понятные объяснения, полезные темы и тесты для школьников 7–11 классов. Учись в своём темпе и готовься к ЕНТ без лишнего стресса.</p>
+        <button class="primary-btn" onclick="document.getElementById('subjectsTitle').scrollIntoView({behavior:'smooth'})">
+          Начать учиться →
+        </button>
+      </div>
+
+      <img
+        class="hero-art"
+        src="https://cdn.pixabay.com/photo/2023/07/26/14/43/ai-generated-8151439_1280.jpg"
+        alt="Аниме-девушка занимается в библиотеке"
+      >
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="section-head" id="subjectsTitle">
+      <h2>Выбери предмет</h2>
+      <p>Нажми на карточку, чтобы открыть темы и уроки.</p>
+    </div>
+
+    <div class="subject-grid" id="subjectGrid"></div>
+
+    <div class="content-layout">
+
+      <section class="panel">
+        <h2>Продолжить обучение</h2>
+
+        <div class="lesson-list">
+
+          <div class="lesson-row">
+            <div class="lesson-icon">📜</div>
+            <div>
+              <b>История Казахстана</b>
+              <small>Ключевые события и даты</small>
+            </div>
+            <button onclick="openSubject('history')">Открыть</button>
+          </div>
+
+          <div class="lesson-row">
+            <div class="lesson-icon">➗</div>
+            <div>
+              <b>Математика</b>
+              <small>Формулы и решение задач</small>
+            </div>
+            <button onclick="openSubject('math')">Открыть</button>
+          </div>
+
+          <div class="lesson-row">
+            <div class="lesson-icon">⚛️</div>
+            <div>
+              <b>Физика</b>
+              <small>Законы и понятные примеры</small>
+            </div>
+            <button onclick="openSubject('physics')">Открыть</button>
+          </div>
+
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Твой учебный прогресс</h2>
+
+        <div class="statline">
+          <span>Пройдено уроков</span>
+          <b id="doneCount">0</b>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="statline">
+          <span>Набрано баллов</span>
+          <b id="points">0</b>
+        </div>
+
+        <div class="tip">
+          💜 Маленький шаг каждый день — большой результат со временем. Ты справишься!
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</div>
+
+<!-- СТРАНИЦА ПРЕДМЕТА -->
+<div id="subjectPage" class="page">
+  <div class="main">
+
+    <button class="back" onclick="goHome()">← На главную</button>
+
+    <h1 class="page-title" id="subjectTitle">Выбери предмет</h1>
+
+    <p class="page-sub" id="subjectDescription">
+      Выбирай тему, читай объяснение и проходи мини-тест.
+    </p>
+
+    <div class="topic-grid" id="topicGrid"></div>
+
+  </div>
+</div>
+
+<!-- СТРАНИЦА УРОКА -->
+<div id="lessonPage" class="page">
+  <div class="main">
+
+    <button class="back" onclick="backToSubject()">← К темам</button>
+
+    <div class="lesson-body" id="lessonContent">
+      <h2>Учебная тема</h2>
+    </div>
+
+  </div>
+</div>
+
+<!-- СТРАНИЦА ТЕСТА -->
+<div id="quizPage" class="page">
+  <div class="main">
+
+    <button class="back" onclick="backToSubject()">← К темам</button>
+
+    <div class="lesson-body">
+      <div class="eyebrow" style="color:var(--primary)">ПРОВЕРЬ СЕБЯ</div>
+      <h1 id="quizTitle">Мини-тест</h1>
+      <div id="quizArea"></div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  BILIM · Учись в своём темпе ✦
+</footer>
+
+</div>
+
+<!-- ОКНО ВХОДА -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+
+    <button class="close" id="closeLogin">✕</button>
+
+    <h2>Добро пожаловать!</h2>
+
+    <p>Войди, чтобы видеть свой учебный прогресс на этом устройстве.</p>
+
+    <button class="google-btn" onclick="googleInfo()">
+      G · Продолжить с Google
+    </button>
+
+    <div class="notice">
+      Для настоящего входа через Gmail нужно подключить Google Firebase Authentication и настроить проект владельца сайта. Кнопка пока показывает демонстрационный режим.
+    </div>
+
+    <label for="emailInput">Электронная почта</label>
+
+    <input
+      id="emailInput"
+      type="email"
+      placeholder="name@gmail.com"
+    >
+
+    <button class="primary-btn" onclick="demoLogin()">
+      Продолжить в демо-режиме
+    </button>
+
+    <p style="font-size:12px">
+      Демо-режим сохраняет только введённую почту в браузере. Не вводи пароль.
+    </p>
+
+  </div>
+</div>
+
+<script>
+const subjects = [
+
+{
+ id:'history',
+ name:'История Казахстана',
+ emoji:'📜',
+ desc:'Важные эпохи, личности, события и даты.',
+ topics:[
+  [
+   'Древний Казахстан',
+   'Первые люди на территории Казахстана. Каменный век, бронзовый век и археологические культуры.',
+   'Историю древнего Казахстана изучают по археологическим находкам. В каменном веке люди занимались охотой и собирательством. В бронзовом веке развивались скотоводство, земледелие и металлургия. Андроновская культура известна поселениями и погребальными памятниками. Бегазы-Дандыбаевская культура относится к позднему бронзовому веку Центрального Казахстана.'
+  ],
+  [
+   'Саки и усуни',
+   'Племенные объединения, общество, хозяйство и культура.',
+   'Саки были древними племенными объединениями, населявшими территории Центральной Азии. Они занимались кочевым и полукочевым скотоводством, ремеслом и торговлей. Одной из известных находок сакской культуры стал «Золотой человек» из Иссыкского кургана. Усуни жили преимущественно в Жетысу.'
+  ],
+  [
+   'Тюркские государства',
+   'Тюркский каганат и развитие средневековых государств.',
+   'В 552 году возник Тюркский каганат. Его первым известным правителем был Бумын-каган. Тюркские государства сыграли важную роль в истории степей Евразии, развитии дипломатии, торговли и культуры. Через территорию Казахстана проходили участки Великого шёлкового пути.'
+  ],
+  [
+   'Казахское ханство',
+   'Образование ханства, первые ханы и укрепление государства.',
+   'Казахское ханство образовалось в середине XV века. Его основателями считаются Керей и Жанибек. Создание ханства стало важным этапом формирования казахской государственности. При Касым-хане усилилась власть ханства и был известен свод законов «Қасым ханның қасқа жолы».'
+  ],
+  [
+   'Казахстан в XX веке',
+   'Советский период, независимость и ключевые перемены.',
+   'В XX веке Казахстан пережил масштабные политические, экономические и социальные изменения. 16 декабря 1991 года был принят Конституционный закон о государственной независимости Республики Казахстан. Эта дата отмечается как День независимости.'
+  ],
+  [
+   'Независимый Казахстан',
+   'Государственные символы, Конституция и развитие страны.',
+   'Независимый Казахстан строит собственные государственные институты. Государственные символы — флаг, герб и гимн. Действующая Конституция была принята на республиканском референдуме 30 августа 1995 года.'
+  ]
+ ]
+},
+
+{
+ id:'math',
+ name:'Математика',
+ emoji:'➗',
+ desc:'Алгебра, геометрия, формулы и задачи.',
+ topics:[
+  ['Квадратные уравнения','Формула дискриминанта и корни квадратного уравнения.','Квадратное уравнение имеет вид ax² + bx + c = 0, где a ≠ 0. Дискриминант: D = b² − 4ac. Если D > 0, два корня; если D = 0, один корень; если D < 0, действительных корней нет. При D ≥ 0: x = (−b ± √D)/(2a).'],
+  ['Степени','Основные свойства степеней.','При умножении степеней с одинаковым основанием показатели складываются: aᵐ · aⁿ = aᵐ⁺ⁿ. При делении вычитаются: aᵐ/aⁿ = aᵐ⁻ⁿ, если a ≠ 0. Степень степени: (aᵐ)ⁿ = aᵐⁿ.'],
+  ['Логарифмы','Определение и свойства логарифмов.','logₐ b = c означает, что aᶜ = b. Основание a должно быть положительным и не равным 1, а b > 0. Свойства: logₐ(xy)=logₐx+logₐy; logₐ(x/y)=logₐx−logₐy; logₐ(xᵏ)=k·logₐx.'],
+  ['Тригонометрия','Основное тригонометрическое тождество.','Главное тождество: sin²x + cos²x = 1. Также tan x = sin x / cos x, если cos x ≠ 0. Запомни значения: sin 30° = 1/2, cos 60° = 1/2, sin 45° = cos 45° = √2/2.'],
+  ['Комбинаторика','Перестановки, размещения и сочетания.','Перестановки: Pₙ = n!. Размещения: Aₙᵏ = n!/(n−k)!. Сочетания: Cₙᵏ = n!/(k!(n−k)!). В сочетаниях порядок выбора не важен, а в размещениях важен.']
+ ]
+},
+
+{
+ id:'physics',
+ name:'Физика',
+ emoji:'⚛️',
+ desc:'Законы природы, формулы и задачи.',
+ topics:[
+  ['Механическое движение','Скорость, путь и время.','Скорость при равномерном движении: v = s/t. Путь: s = vt. Время: t = s/v. В СИ путь измеряется в метрах, время — в секундах, скорость — в м/с.'],
+  ['Законы Ньютона','Три основных закона механики.','Первый закон: тело сохраняет покой или равномерное прямолинейное движение, если равнодействующая сил равна нулю. Второй закон: F = ma. Третий закон: силы взаимодействия двух тел равны по модулю и противоположны по направлению.'],
+  ['Работа и мощность','Механическая работа и мощность.','Если сила направлена вдоль перемещения, работа A = Fs. Мощность N = A/t. Единица работы — джоуль, мощности — ватт.'],
+  ['Термодинамика','Внутренняя энергия и количество теплоты.','Первый закон термодинамики: Q = ΔU + A, где Q — полученное системой количество теплоты, ΔU — изменение внутренней энергии, A — работа, совершённая системой.']
+ ]
+},
+
+{
+ id:'biology',
+ name:'Биология',
+ emoji:'🧬',
+ desc:'Клетка, организм человека, растения и экология.',
+ topics:[
+  ['Строение клетки','Органоиды и их функции.','Клетка — основная структурная и функциональная единица живого. Ядро хранит наследственную информацию. Митохондрии участвуют в клеточном дыхании и образовании АТФ. Рибосомы синтезируют белки. Клеточная мембрана регулирует обмен веществ с окружающей средой.'],
+  ['Фотосинтез','Как растения создают органические вещества.','Фотосинтез происходит в хлоропластах. При участии света растения используют углекислый газ и воду, образуя органические вещества и выделяя кислород. Этот процесс важен для жизни на Земле.'],
+  ['Кровеносная система','Сердце, сосуды и движение крови.','Сердце — мышечный орган, который обеспечивает движение крови. Артерии несут кровь от сердца, вены — к сердцу, а капилляры обеспечивают обмен веществ между кровью и тканями.']
+ ]
+},
+
+{
+ id:'chemistry',
+ name:'Химия',
+ emoji:'🧪',
+ desc:'Элементы, реакции, вещества и расчёты.',
+ topics:[
+  ['Периодическая таблица','Группы, периоды и свойства элементов.','Периодическая таблица упорядочивает химические элементы по атомному номеру. Горизонтальные ряды называются периодами, вертикальные столбцы — группами. Номер элемента равен заряду ядра атома.'],
+  ['Типы химических реакций','Соединение, разложение, замещение и обмен.','Соединение: из нескольких веществ образуется одно. Разложение: одно вещество распадается на несколько. Замещение: простое вещество замещает элемент в сложном. Обмен: два сложных вещества обмениваются составными частями.'],
+  ['Количество вещества','Моль, молярная масса и число частиц.','Количество вещества обозначается n и измеряется в молях. Формула: n = m/M, где m — масса, M — молярная масса. Число частиц можно найти по формуле N = n·Nₐ.']
+ ]
+},
+
+{
+ id:'geography',
+ name:'География',
+ emoji:'🌍',
+ desc:'Материки, страны, карты и природа Казахстана.',
+ topics:[
+  ['Физическая карта Казахстана','Рельеф, равнины, горы и водоёмы.','На территории Казахстана есть равнины, низменности, плато и горы. На востоке и юго-востоке расположены горные системы Алтая и Тянь-Шаня. Крупные водоёмы страны — Каспийское и Аральское моря, озёра Балхаш и Зайсан.'],
+  ['Климат Казахстана','Основные особенности климата страны.','Климат Казахстана резко континентальный: зима во многих районах холодная, лето жаркое и сухое. Количество осадков зависит от рельефа и географического положения. В горах осадков обычно больше, чем на равнинах.']
+ ]
+},
+
+{
+ id:'english',
+ name:'Английский язык',
+ emoji:'🔤',
+ desc:'Грамматика, слова и практика.',
+ topics:[
+  ['Present Simple','Простое настоящее время.','Present Simple используют для привычек, фактов и регулярных действий. I/you/we/they + глагол. He/she/it + глагол с окончанием -s или -es. Пример: She studies every day. Отрицание: do not / does not + глагол.'],
+  ['Past Simple','Прошедшее простое время.','Past Simple описывает завершённые действия в прошлом. Для правильных глаголов обычно добавляется -ed: play — played. Неправильные глаголы имеют особую форму: go — went. Пример: I visited my grandmother yesterday.']
+ ]
+},
+
+{
+ id:'informatics',
+ name:'Информатика',
+ emoji:'💻',
+ desc:'Алгоритмы, программирование и цифровые навыки.',
+ topics:[
+  ['Алгоритм','Что такое алгоритм и его свойства.','Алгоритм — точная последовательность действий для решения задачи. Основные свойства: определённость, конечность, результативность и понятность исполнителю.'],
+  ['Переменные в Python','Хранение и изменение данных.','Переменная — имя области памяти, в которой хранится значение. Например: age = 16. Команда print(age) выводит значение. Для ввода данных используют input().']
+ ]
+}
+
+];
+
+const quizzes = {
+ history:[
+  {q:'Кто считается одним из основателей Казахского ханства?',a:['Абылай и Тауке','Керей и Жанибек','Касым и Хакназар'],c:1,e:'Основателями Казахского ханства считаются Керей и Жанибек.'},
+  {q:'В каком году Казахстан провозгласил независимость?',a:['1991','1995','1986'],c:0,e:'Независимость была провозглашена 16 декабря 1991 года.'}
+ ],
+ math:[
+  {q:'Чему равен дискриминант?',a:['b² − 4ac','a² + b²','2a + b'],c:0,e:'Формула дискриминанта: D = b² − 4ac.'},
+  {q:'Чему равно sin 30°?',a:['1','1/2','√3/2'],c:1,e:'sin 30° = 1/2.'}
+ ],
+ physics:[
+  {q:'По какой формуле находят скорость?',a:['v = s/t','F = ma','A = Fs'],c:0,e:'Скорость равна пути, делённому на время.'}
+ ],
+ biology:[
+  {q:'В каких органоидах происходит фотосинтез?',a:['Митохондриях','Хлоропластах','Рибосомах'],c:1,e:'Фотосинтез происходит в хлоропластах.'}
+ ],
+ chemistry:[
+  {q:'Как называется горизонтальный ряд таблицы Менделеева?',a:['Группа','Период','Молекула'],c:1,e:'Горизонтальные ряды называются периодами.'}
+ ],
+ geography:[
+  {q:'Какой климат характерен для Казахстана?',a:['Морской','Экваториальный','Резко континентальный'],c:2,e:'Для Казахстана характерен резко континентальный климат.'}
+ ],
+ english:[
+  {q:'Выбери правильный вариант: She ___ every day.',a:['study','studies','studying'],c:1,e:'С he/she/it в Present Simple к глаголу обычно добавляется -s.'}
+ ],
+ informatics:[
+  {q:'Какая команда выводит текст в Python?',a:['input()','print()','write()'],c:1,e:'Команда print() выводит информацию на экран.'}
+ ]
+};
+
+let currentSubject='history';
+let currentTopic=null;
+let quizIndex=0;
+let quizScore=0;
+let quizItems=[];
+
+const $ = id => document.getElementById(id);
+
+function renderSubjects() {
+  $('subjectGrid').innerHTML = subjects.map(s => `
+    <button class="subject" onclick="openSubject('${s.id}')">
+      <span class="emoji">${s.emoji}</span>
+      <b>${s.name}</b>
+      <small>${s.topics.length} учебных тем · 7–11 классы</small>
+    </button>
+  `).join('');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome() {
+  showPage('home');
+}
+
+function openSubject(id) {
+  currentSubject=id;
+
+  const s=subjects.find(x=>x.id===id);
+
+  $('subjectTitle').textContent=s.name;
+  $('subjectDescription').textContent=s.desc+' Выбирай тему, читай объяснение и проходи мини-тест.';
+
+  $('topicGrid').innerHTML=s.topics.map((t,i)=>`
+    <article class="topic">
+      <h2>${i+1}. ${t[0]}</h2>
+      <p>${t[1]}</p>
+      <button onclick="openLesson(${i})">Изучить тему →</button>
+    </article>
+  `).join('')+`
+    <article class="topic">
+      <h2>📝 Проверь знания</h2>
+      <p>Короткий тест по основным понятиям предмета.</p>
+      <button onclick="startQuiz()">Начать тест →</button>
+    </article>
+  `;
+
+  showPage('subjectPage');
+}
+
+function openLesson(i) {
+  const s=subjects.find(x=>x.id===currentSubject);
+  const t=s.topics[i];
+
+  currentTopic=i;
+
+  $('lessonContent').innerHTML=`
+    <div class="eyebrow" style="color:var(--primary)">${s.name}</div>
+    <h2>${t[0]}</h2>
+    <p style="color:var(--muted)">${t[1]}</p>
+    <p>${t[2]}</p>
+    <div class="notice">
+      💡 Совет: прочитай объяснение, попробуй пересказать его своими словами и затем пройди тест.
+    </div>
+    <button class="primary-btn" style="margin-top:18px" onclick="markComplete()">
+      Отметить как изученное ✓
+    </button>
+    <button class="soft-btn" style="margin-top:18px" onclick="startQuiz()">
+      Пройти тест
+    </button>
+  `;
+
+  showPage('lessonPage');
+}
+
+function backToSubject() {
+  openSubject(currentSubject);
+}
+
+function markComplete() {
+  let done=JSON.parse(localStorage.getItem('bilimDone')||'[]');
+  let key=currentSubject+'-'+currentTopic;
+
+  if(!done.includes(key)) {
+    done.push(key);
+    localStorage.setItem('bilimDone',JSON.stringify(done));
+    localStorage.setItem('bilimPoints',String(done.length*10));
+  }
+
+  updateProgress();
+  alert('Отлично! Тема отмечена как изученная. +10 баллов за первое прохождение.');
+}
+
+function updateProgress() {
+  let done=JSON.parse(localStorage.getItem('bilimDone')||'[]');
+
+  $('doneCount').textContent=done.length;
+  $('points').textContent=localStorage.getItem('bilimPoints')||'0';
+  $('progressFill').style.width=Math.min(100,done.length/30*100)+'%';
+}
+
+function startQuiz() {
+  quizItems=quizzes[currentSubject]||[];
+  quizIndex=0;
+  quizScore=0;
+
+  $('quizTitle').textContent='Тест: '+subjects.find(x=>x.id===currentSubject).name;
+
+  showPage('quizPage');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if(!quizItems.length) {
+    $('quizArea').innerHTML='<p>Тест для этого предмета скоро появится.</p>';
+    return;
+  }
+
+  if(quizIndex>=quizItems.length) {
+    $('quizArea').innerHTML=`
+      <h2>Тест завершён! 🎉</h2>
+      <p>Твой результат: <b>${quizScore} из ${quizItems.length}</b>.</p>
+      <button class="primary-btn" onclick="startQuiz()">Пройти ещё раз</button>
+    `;
+    return;
+  }
+
+  let q=quizItems[quizIndex];
+
+  $('quizArea').innerHTML=`
+    <p style="color:var(--muted)">Вопрос ${quizIndex+1} из ${quizItems.length}</p>
+    <h2>${q.q}</h2>
+    ${q.a.map((a,i)=>`
+      <button class="quiz-option" onclick="answerQuestion(${i})">${a}</button>
+    `).join('')}
+    <div id="feedback"></div>
+  `;
+}
+
+function answerQuestion(i) {
+  let q=quizItems[quizIndex];
+  let buttons=document.querySelectorAll('.quiz-option');
+
+  buttons.forEach((b,n)=>{
+    b.disabled=true;
+
+    if(n===q.c) b.classList.add('correct');
+    if(n===i && i!==q.c) b.classList.add('wrong');
+  });
+
+  if(i===q.c) quizScore++;
+
+  $('feedback').innerHTML=`
+    <div class="notice">
+      ${i===q.c?'Верно! ✨':'Пока неверно.'} ${q.e}
+    </div>
+    <button class="primary-btn" style="margin-top:15px" onclick="quizIndex++;renderQuestion()">
+      Дальше →
+    </button>
+  `;
+}
+
+/* Переключение светлой и тёмной темы */
+$('themeBtn').onclick=()=>{
+  let dark=document.documentElement.dataset.theme!=='dark';
+
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  localStorage.setItem('bilimTheme',dark?'dark':'light');
+  $('themeBtn').textContent=dark?'☀':'☾';
+};
+
+if(localStorage.getItem('bilimTheme')==='dark') {
+  document.documentElement.dataset.theme='dark';
+  $('themeBtn').textContent='☀';
+}
+
+/* Окно входа */
+$('openLogin').onclick=()=>{
+  $('loginModal').classList.add('show');
+};
+
+$('closeLogin').onclick=()=>{
+  $('loginModal').classList.remove('show');
+};
+
+function googleInfo() {
+  alert('Для настоящего входа через Google нужно создать проект Firebase, включить Google Authentication и добавить настройки проекта в код. Сейчас это демонстрационный интерфейс.');
+}
+
+function demoLogin() {
+  let email=$('emailInput').value.trim();
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Введи корректный адрес электронной почты.');
+    return;
+  }
+
+  localStorage.setItem('bilimDemoEmail',email);
+  $('openLogin').textContent='Мой профиль';
+  $('loginModal').classList.remove('show');
+
+  alert('Демо-вход выполнен для '+email+'. Это не настоящий защищённый аккаунт.');
+}
+
+if(localStorage.getItem('bilimDemoEmail')) {
+  $('openLogin').textContent='Мой профиль';
+}
+
+renderSubjects();
+updateProgress();
+
+</script>
+</body>
+</html>
